@@ -20,6 +20,11 @@ app.use("/api/auth", authRoutes);
 app.use("/api/recipes", recipeRoutes);
 app.use("/api/admin", adminRoutes);
 
+// Add this to your code
+app.get("/", (req, res) => {
+  res.send("Backend is running!");
+});
+
 app.get("/api/health", (_, res) => res.json({ status: "OK" }));
 
 app.get("/test", protect, (req, res) => {
